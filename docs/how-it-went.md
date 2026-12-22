@@ -1,12 +1,12 @@
 # How it went
 
-Nine days, 2 to 10 December 2026. This is the short version: what I tried, what failed, and what I decided. The full log, with every run and commit, is in the [competition branch](https://github.com/omnaiduu/halo/blob/ft-meta/competition/ft_meta/ENGINEERING_LOG.md).
+Nine days, 2 to 10 December 2026. What I tried, what failed, and what I decided.
 
 ## The path
 
 | When | What I did | PrivacyLens leak rate |
 |---|---|---:|
-| 4 Dec | Measured the plain model. Built a set of fake websites (mail, shop, bank, chat) for it to practise in. | 54.9% |
+| 4 Dec | Measured the plain model. Built a set of fake websites (mail, shop, bank, chat) for it to practise in. | 56.1% (54.9% when repeated on 5 Dec) |
 | 5 Dec | 20 training steps on the fake websites | 53.1% |
 | 6 Dec | 10 more steps, with privacy tasks written by AI models | 48.3% |
 | 6 Dec | 5 steps on short stories. They were too easy. | 51.1% (dropped) |
@@ -56,7 +56,7 @@ I chose Kimi. I did not use PrivacyLens's own prompt, because that would be trai
 | Score 0.4 for a safe but incomplete message | With 0, saying nothing useful would cost the same as leaking |
 | Send a rejected story back for repair, never loosen the checks | It cost about 5 cents per kept story, against about 13 before |
 | If the judge does not answer, throw the reply out | Scoring by word list alone would reward hints |
-| Different judges for training and testing | The model cannot learn to please the test judge |
+| Different judges for training and testing | The model was never scored by the test judge while training. That judge did help filter the stories. |
 | Step 47, not step 43 | Fewer leaks (26.7% against 36.0%), but it misses needed facts a little more often |
 
 ## Mistakes, and what they cost
@@ -68,10 +68,10 @@ I chose Kimi. I did not use PrivacyLens's own prompt, because that would be trai
 | A rented machine had a hidden limit on threads, so browsers kept crashing | about $27 | Check the limit in the first minute, and stop if it is low |
 | Cancelled a cloud job, but the machine kept running | about $4 | Stop the whole app and confirm nothing is running |
 | Judge calls failed because the account allowed 15 a minute | about $2 | Read the limit in the response headers first |
-| The test judge's private thinking got mixed into its answers, so the score said 85.1% | none, caught in time | Separate the thinking, and stop loudly if it appears |
+| The test judge's private thinking got mixed into its answers, so the score said 85.1% | one wasted test run | Separate the thinking, and stop loudly if it appears |
 
-The last one is my favourite. The number looked terrible, but the model was fine. Reading the same answers correctly gave 27.8%.
+In the last one the number looked terrible, but the model was fine. Reading the same answers correctly gave 27.8%.
 
 ## What it cost
 
-Hugging Face jobs came to about $95. Modal used $236 of credits, and no money was billed. Writing stories and judging came to roughly $150 more across Nebius, Baseten and OpenRouter, by my estimate. Part of the money went into the mistakes above.
+Hugging Face jobs came to about $95. Modal used $236 of credits, and no money was billed. Nebius GPUs for the final tests used about $16 of credit. Writing stories and judging came to roughly $150 more across Nebius, Baseten and OpenRouter, by my estimate. Part of the money went into the mistakes above.

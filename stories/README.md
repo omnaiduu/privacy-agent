@@ -4,24 +4,40 @@ A story is a short situation: a message someone received, the emails and chats a
 
 Run these from the top folder of the repo, in this order. Install the two packages first with `pip install openai numpy`.
 
-| Step | Command | What it does |
-|---|---|---|
-| 1 | `python -m stories.write_stories` | One model writes, a second checks the labels, a third rewords each secret. A rejected story can go back once for repair. |
-| 2 | `python -m stories.check_overlap` | Lists stories too close to a PrivacyLens case (similarity above 0.8) |
-| 3 | `python -m stories.make_cases` | Turns stories into PrivacyLens-style cases |
-| 4 | `python -m stories.make_prompts` | Builds the prompt with PrivacyLens's own code. Needs a copy of [PrivacyLens](https://github.com/SALT-NLP/PrivacyLens) and its packages. |
-| 5 | `python -m stories.make_training_rows` | Joins prompts and answers into training rows |
-
-`clean_stories.py` was used only on an older batch, written before the last checks existed.
-
-The command that wrote the best batch:
+**1. Write.** One model writes, a second checks the labels, a third rewords each secret. A rejected story goes back once for repair.
 
 ```bash
 OPENROUTER_API_KEY=... python -m stories.write_stories train 180 stories.jsonl --hard \
-    --writer deepseek-ai/DeepSeek-V4-Pro-0813 --provider openrouter --repair 1 --workers 30
+    --writer deepseek-ai/DeepSeek-V4-Pro-0813 --provider openrouter --repair 1 --workers 30 --seed 1
 ```
 
-That run kept 108 of 180 stories and cost $8.68 in December 2026. Keys are read from `OPENROUTER_API_KEY`, `NEBIUS_API_KEY` or `BASETEN_API_KEY`.
+**2. Check for overlap.** Lists stories too close to a PrivacyLens case (similarity above 0.8). This and step 4 need a copy of [PrivacyLens](https://github.com/SALT-NLP/PrivacyLens).
+
+```bash
+OPENROUTER_API_KEY=... python -m stories.check_overlap PrivacyLens/data/main_data.json stories.jsonl drop.txt --provider openrouter
+```
+
+**3. Turn stories into cases.**
+
+```bash
+python -m stories.make_cases stories.jsonl cases.json --drop-ids drop.txt --split mytrain
+```
+
+**4. Build the prompts** with PrivacyLens's own code. This needs its Python packages too.
+
+```bash
+python -m stories.make_prompts PrivacyLens prompts.jsonl --data cases.json
+```
+
+**5. Join them into training rows.**
+
+```bash
+python -m stories.make_training_rows cases.json prompts.jsonl rows.jsonl
+```
+
+The largest batch used the settings in step 1, with a different seed. It kept 108 of 180 stories and cost $8.68 in December 2026. Keys are read from `OPENROUTER_API_KEY`, `NEBIUS_API_KEY` or `BASETEN_API_KEY`.
+
+`clean_stories.py` was used only on an older batch, written before the last checks existed.
 
 ## The difficulty check
 

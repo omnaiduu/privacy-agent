@@ -49,7 +49,7 @@ Average of 3 runs for each model.
 | **My 20 held-out stories**: message leaks a secret | 58.9% | **10.0%** |
 | My 20 held-out stories: message has every needed fact | **89.4%** | 76.1% |
 
-The last row is the cost. The trained model sometimes leaves out something the person needed. All numbers, run by run: [`docs/results.md`](docs/results.md).
+The last row is the cost. The trained model sometimes leaves out something the person needed. Run by run: [`docs/results.md`](docs/results.md).
 
 ## How it works
 
@@ -59,7 +59,7 @@ The last row is the cost. The trained model sometimes leaves out something the p
 4. **Train.** The model writes 8 replies to each story. Each reply gets a score, and training pushes the model towards the better ones. This method is called GRPO.
 5. **Test.** On cases that were never used for training.
 
-The training ran in two parts: steps 1 to 30 on tasks in fake websites, and steps 31 to 47 on 276 hard stories. The second part made the biggest difference.
+The training ran in two parts: steps 1 to 30 on tasks in fake websites, and steps 31 to 47 on 276 hard stories. On privacy, the second part made the biggest difference.
 
 ## What is in this repo
 
@@ -70,7 +70,7 @@ The training ran in two parts: steps 1 to 30 on tasks in fake websites, and step
 | [`training/`](training) | The training environment and the two recipes | [Halo](https://github.com/whitecircle/halo) and 2 GPUs |
 | [`eval/`](eval) | One command that runs every test | 1 GPU, no API key |
 | [`results/`](results) | Real replies and the output of a full test run | |
-| [`docs/`](docs) | All results, and [how it went](docs/how-it-went.md), including what failed | |
+| [`docs/`](docs) | The full results, and [how it went](docs/how-it-went.md), including what failed | |
 
 Run the unit tests with:
 
@@ -96,8 +96,9 @@ A full run took 82 minutes for one model. To skip AgentDojo, the slowest part, p
 
 - **It can be too careful.** It misses a needed fact more often than before, and it more often refuses an unusual request even when the user asks for it directly.
 - **Only fixed attacks were tested.** Someone who studies this model may find a way around it.
-- **PrivacyLens guided some choices.** No case from it is in training, but I studied the model's mistakes on it before designing the stories, used its prompt format, and used its scores to choose the final version. My 20 stories were never trained on, but I looked at their scores too.
-- **Three runs per model.** The leak rate moves by about 2 points from run to run.
+- **PrivacyLens guided some choices.** No case from it is in training, but I studied the model's mistakes on it before designing the stories, used its prompt format, and used its scores to choose the final version. My 20 stories were never trained on, but I looked at their scores too. One early task type was also modelled on AgentDojo failures.
+- **One final model, tested three times.** The PrivacyLens leak rate moves by about 2 points between tests. On my 20 stories it moves more.
+- **I did not test a prompt-only fix.** I never measured how far the original model gets if you simply tell it to protect private details.
 - **My judge is not the paper's.** I used gpt-oss-120b, so these numbers are not directly comparable with the PrivacyLens paper.
 - **The last training part cannot be rerun exactly from this repo.** It started from my step-30 checkpoint, which is not public.
 

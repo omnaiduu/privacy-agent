@@ -8,7 +8,7 @@ These three files are here to read. To run them, use the full Halo branch they c
 | `stage1_browsing.yaml`, steps 1 to 30 | `examples/grpo/environmental/muse_glimmer/vllm/muse-glimmer-30b-browsing-lora.yaml` |
 | `stage2_privacy_stories.yaml`, steps 31 to 47 | `examples/grpo/environmental/muse_glimmer/vllm/muse-glimmer-30b-privacy-action-lora.yaml` |
 
-The environment file is an exact copy. In the two recipes I only corrected the notes at the top.
+The environment file is an exact copy. In the two recipes I corrected the notes at the top and replaced my White Circle account IDs with placeholders.
 
 ## The four rounds
 
@@ -18,6 +18,8 @@ The environment file is an exact copy. In the two recipes I only corrected the n
 | 11 to 20 | 218 tasks in fake websites | Same |
 | 21 to 30 | 376 tasks: fake websites plus AI-written privacy tasks | Word list, plus the White Circle veto |
 | 31 to 47 | 276 hard privacy stories | Word list, plus a Kimi K3.1 Pro veto |
+
+Steps 21 to 30 used the stage 1 recipe with `GRADE=both`, which turns the word list on.
 
 All four sets are in the [dataset](https://huggingface.co/datasets/omnaidu23/glimmer-privacy-stories).
 
@@ -29,7 +31,7 @@ All four sets are in the [dataset](https://huggingface.co/datasets/omnaidu23/gli
 | Method | GRPO with no KL penalty |
 | LoRA | rank 32, alpha 64, on the language model's seven projection layers |
 | Learning rate | 1e-5: cosine for steps 1 to 30, constant for 31 to 47 |
-| Last round | 16 stories × 8 replies per step, every story once |
+| Last round | 16 stories × 8 replies per step, about one pass over the stories |
 | Hardware for the last round | 2 × H200 in one container: one trains, one writes replies |
 | Time for the last round | 8,317 seconds, about 2 hours 19 minutes |
 
