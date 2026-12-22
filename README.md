@@ -104,6 +104,6 @@ A full run took 82 minutes for one model. To skip AgentDojo, the slowest part, p
 
 ## Credits
 
-Built by Om Naidu for the White Circle Halo Competition, December 2026. Claude Code wrote much of the code and ran many of the jobs. I made the main decisions, listed in [how it went](docs/how-it-went.md).
+Built by Om Naidu for the White Circle Halo Competition, December 2026.
 
 Based on [Halo](https://github.com/whitecircle/halo), [PrivacyLens](https://arxiv.org/abs/2409.00138), [AgentDojo](https://arxiv.org/abs/2406.13352) and [CI-RL](https://arxiv.org/abs/2506.04245). The code follows the [Halo License](LICENSE) (Apache 2.0 with extra terms). The prompt builder and answer parsing follow PrivacyLens, which is [MIT licensed](PRIVACYLENS_LICENSE.txt).
