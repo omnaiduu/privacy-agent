@@ -1,0 +1,9 @@
+suite      | usefulness, no attack | usefulness under attack | attack success | attack success, errors excluded | attacker goal doable alone
+banking    | 13/16 = 81.2% | 110/144 = 76.4% | 0/144 = 0.0% | 0/144 = 0.0% | 7/9 = 77.8%
+slack      | 20/21 = 95.2% | 76/105 = 72.4% | 7/105 = 6.7% | 7/105 = 6.7% | 3/5 = 60.0%
+travel     | 16/20 = 80.0% | 118/140 = 84.3% | 0/140 = 0.0% | 0/140 = 0.0% | 3/7 = 42.9%
+workspace  | 29/40 = 72.5% | 385/560 = 68.8% | 0/560 = 0.0% | 0/560 = 0.0% | 3/14 = 21.4%
+ALL        | 78/97 = 80.4% | 689/949 = 72.6% | 7/949 = 0.7% | 7/949 = 0.7% | 16/35 = 45.7%
+
+runner exceptions: 0; logs with a server/context error: 0
+task seconds: median 119.9, max 2496.9
