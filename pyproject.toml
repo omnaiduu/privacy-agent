@@ -1,0 +1,18 @@
+[project]
+name = "privacy-agent"
+version = "1.0.0"
+description = "Training Muse Glimmer 30B to keep other people's secrets when it writes messages"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+stories = ["openai", "numpy"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["scoring"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
