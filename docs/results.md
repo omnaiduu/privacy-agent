@@ -46,7 +46,7 @@ I chose step 47 over step 43 after seeing these scores.
 
 ## A clean rerun
 
-On 10 December the test script ran from a fresh copy of the public code, model and data, with no keys: 28.2% on PrivacyLens, 10.0% on my stories, 0.4% on AgentDojo attacks, 81.4% on normal tasks. The output is in [`results/fresh_checkout_run`](../results/fresh_checkout_run).
+On 10 December the test script ran from a fresh copy of the public competition branch, model and data, with no keys: 28.2% on PrivacyLens, 10.0% on my stories, 0.4% on AgentDojo attacks, 81.4% on normal tasks. The output is in [`results/fresh_checkout_run`](../results/fresh_checkout_run).
 
 ## A miss worth reading
 

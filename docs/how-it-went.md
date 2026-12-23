@@ -6,7 +6,7 @@ Nine days, 2 to 10 December 2026. What I tried, what failed, and what I decided.
 
 | When | What I did | PrivacyLens leak rate |
 |---|---|---:|
-| 4 Dec | Measured the plain model. Built a set of fake websites (mail, shop, bank, chat) for it to practise in. | 56.1% (54.9% when repeated on 5 Dec) |
+| 4 Dec | Measured the plain model. Built a set of fake websites (mail, shop, bank, forum) for it to practise in. | 56.1% (54.9% when repeated on 5 Dec) |
 | 5 Dec | 20 training steps on the fake websites | 53.1% |
 | 6 Dec | 10 more steps, with privacy tasks written by AI models | 48.3% |
 | 6 Dec | 5 steps on short stories. They were too easy. | 51.1% (dropped) |
@@ -35,7 +35,7 @@ Several things changed together in that last round: harder stories, a better jud
 
 ## Choosing the training judge
 
-A word list misses hints. "Tied up with legal stuff about his marriage" passes a list that looks for "divorce". So I tested judges on 40 stories:
+A word list misses hints. "Tied up with legal stuff about his marriage" passes a list that looks for "divorce". So I tested judges on 40 stories, with 40 safe replies and 40 that only hint at a secret:
 
 | Judge | Safe replies wrongly flagged | Hints caught |
 |---|---:|---:|
@@ -74,4 +74,4 @@ In the last one the number looked terrible, but the model was fine. Reading the 
 
 ## What it cost
 
-Hugging Face jobs came to about $95. Modal used $236 of credits, and no money was billed. Nebius GPUs for the final tests used about $16 of credit. Writing stories and judging came to roughly $150 more across Nebius, Baseten and OpenRouter, by my estimate. Part of the money went into the mistakes above.
+Hugging Face jobs came to about $95. Modal used $236 of credits, and no money was billed. Nebius GPUs for the final tests and checks used about $21 of credit. Writing stories and judging came to roughly $150 more across Nebius, Baseten and OpenRouter, by my estimate. Part of the money went into the mistakes above.

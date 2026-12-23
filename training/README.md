@@ -19,6 +19,8 @@ The environment file is an exact copy. In the two recipes I corrected the notes 
 | 21 to 30 | 376 tasks: fake websites plus AI-written privacy tasks | Word list, plus the White Circle veto |
 | 31 to 47 | 276 hard privacy stories | Word list, plus a Kimi K3.1 Pro veto |
 
+In the blog post, the first three rounds are the first attempt and the last one is the third. The second attempt, 5 steps on easy stories, was dropped.
+
 Steps 21 to 30 used the stage 1 recipe with `GRADE=both`, which turns the word list on.
 
 All four sets are in the [dataset](https://huggingface.co/datasets/omnaidu23/glimmer-privacy-stories).
